@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les Mecano</title>
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="msg" role="status" hidden></p>
+
+<section id="login" hidden>
+  <img src="logo.jpg" alt="Les Mecano">
+  <form id="loginForm">
+    <label>Pseudo <input name="pseudo" required autocomplete="username"></label>
+    <label>Mot de passe <input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Entrer au garage</button>
+    <button type="button" id="discordLogin" class="discord">Se connecter avec Discord</button>
+    <small>Pas de compte ? Demande à l'admin. Discord marche une fois ton compte relié.</small>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <img src="logo.jpg" alt="">
+    <h1>Les Mecano</h1>
+    <span id="who"></span>
+    <button id="link" class="discord"></button>
+    <button id="logout" class="ghost">Déconnexion</button>
+  </header>
+  <main>
+    <form id="upload" class="card">
+      <h2>Ajouter une musique</h2>
+      <label>Titre <input name="title" required maxlength="100"></label>
+      <label>Fichier audio (50 Mo max) <input name="file" type="file" accept="audio/*" required></label>
+      <button>Envoyer</button>
+    </form>
+
+    <div class="card">
+      <h2>La playlist du garage</h2>
+      <label><input type="checkbox" id="mine"> Seulement mes musiques</label>
+      <ul id="tracks"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Mon mot de passe</h2>
+      <form id="pwd">
+        <label>Nouveau mot de passe <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button>Changer</button>
+      </form>
+    </div>
+
+    <div id="admin" class="card" hidden>
+      <h2>Admin : les comptes</h2>
+      <form id="newUser">
+        <label>Pseudo <input name="pseudo" required pattern="[A-Za-z0-9_.\-]{3,20}" title="3 à 20 lettres, chiffres, _ . -"></label>
+        <label>Mot de passe <input name="password" required minlength="8"></label>
+        <button>Créer le compte</button>
+      </form>
+      <ul id="users"></ul>
+    </div>
+  </main>
+  <footer id="player" hidden><strong id="now"></strong><audio id="audio" controls></audio></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
